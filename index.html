@@ -1,0 +1,218 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Angra Superimagem Tecnologia em Eletrônica LTDA</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+        }
+        .hero {
+            background-image: url('https://images.pexels.com/photos/30547594/pexels-photo-30547594.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding: 150px 0;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+        .service-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Net Angra Superimagem</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre Nós</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicos">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero text-center">
+        <div class="container">
+            <h1 class="display-3">Bem-vindo à Net Angra Superimagem</h1>
+            <p class="lead">Tecnologia em Eletrônica LTDA - Soluções inovadoras em eletrônica e imagem para Angra dos Reis e região.</p>
+            <a href="#servicos" class="btn btn-primary btn-lg">Conheça Nossos Serviços</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nós Section -->
+    <section id="sobre" class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="https://images.pexels.com/photos/18471533/pexels-photo-18471533.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Laboratório de Eletrônica" class="img-fluid rounded">
+                </div>
+                <div class="col-md-6">
+                    <h2>Sobre Nós</h2>
+                    <p>A Net Angra Superimagem Tecnologia em Eletrônica LTDA é uma empresa especializada em soluções tecnológicas avançadas em eletrônica e imagem. Com sede em Angra dos Reis, RJ, atendemos clientes residenciais e empresariais com serviços de alta qualidade.</p>
+                    <p>Nossa equipe de profissionais qualificados está comprometida em oferecer as melhores soluções para suas necessidades tecnológicas. Desde reparos em dispositivos eletrônicos até instalações complexas de redes e sistemas de imagem, estamos aqui para ajudar.</p>
+                    <p>CNPJ: 39.162.235/0001-15</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5">Nossos Serviços</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card service-card">
+                        <img src="https://images.pexels.com/photos/31718639/pexels-photo-31718639.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="Reparo Eletrônico">
+                        <div class="card-body">
+                            <h5 class="card-title">Reparo Eletrônico</h5>
+                            <p class="card-text">Serviços profissionais de reparo em dispositivos eletrônicos, incluindo smartphones, computadores, TVs e mais. Diagnóstico rápido e conserto eficiente com peças originais.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card service-card">
+                        <img src="https://images.pexels.com/photos/2881224/pexels-photo-2881224.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="Instalação de Redes">
+                        <div class="card-body">
+                            <h5 class="card-title">Instalação de Redes</h5>
+                            <p class="card-text">Instalação e configuração de redes cabeadas e wireless para residências e empresas. Otimização de desempenho e segurança de rede.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card service-card">
+                        <img src="https://images.pexels.com/photos/13709660/pexels-photo-13709660.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="Tecnologia de Imagem">
+                        <div class="card-body">
+                            <h5 class="card-title">Tecnologia de Imagem</h5>
+                            <p class="card-text">Soluções em sistemas de imagem, incluindo instalação de CCTV, câmeras de segurança e equipamentos de alta resolução para monitoramento.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card service-card">
+                        <img src="https://images.pexels.com/photos/7709109/pexels-photo-7709109.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="Suporte Técnico">
+                        <div class="card-body">
+                            <h5 class="card-title">Suporte Técnico</h5>
+                            <p class="card-text">Suporte remoto e presencial para resolver problemas técnicos, manutenção preventiva e consultoria em tecnologia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2>Entre em Contato</h2>
+                    <form>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nome" placeholder="Seu nome">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="seu@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label">Mensagem</label>
+                            <textarea class="form-control" id="mensagem" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <h2>Nosso Endereço</h2>
+                    <p>Rua Comandante Castelo Branco, 960<br>
+                    Jardim Balneário<br>
+                    Angra dos Reis, RJ<br>
+                    CEP: 23906-120</p>
+                    <p>Telefone: (24) 1234-5678<br>
+                    Email: contato@netangrasuperimagem.com.br</p>
+                    <!-- Mapa Embed (aproximado, pois ferramenta falhou; use real se possível) -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.854448054806!2d-44.309562185035!3d-23.009749784968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAwJzM1LjEiUyA0NMKwMTgnMjUuNiJX!5e0!3m2!1spt-BR!2sbr!4v1694099999999" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2025 Net Angra Superimagem Tecnologia em Eletrônica LTDA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
